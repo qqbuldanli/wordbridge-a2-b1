@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WordBridge — A2–B1 İngilizce–Türkçe Kelime Uygulaması</title>
+  <meta name="description" content="Önce İngilizce kelimeyi gör, sonra Türkçe anlamını aç. 80 A2–B1 kelime, sesli telaffuz, quiz ve kişisel kelime koleksiyonu." />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- WhatsApp / Open Graph / Social Share Metadata -->
+  <meta property="og:site_name" content="WordBridge" />
+  <meta property="og:url" content="https://qqbuldanli.github.io/wordbridge-a2-b1/" />
+  <meta property="og:title" content="WordBridge — A2–B1 İngilizce–Türkçe Kelime Uygulaması" />
+  <meta property="og:description" content="Önce İngilizce kelimeyi gör, sonra Türkçe anlamını aç. 80 A2–B1 kelime, sesli telaffuz, quiz ve kelime koleksiyonu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:image" content="https://qqbuldanli.github.io/wordbridge-a2-b1/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WordBridge A2–B1 English to Turkish Vocabulary Flashcards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WordBridge — A2–B1 İngilizce–Türkçe Kelime Uygulaması" />
+  <meta name="twitter:description" content="Önce İngilizce kelimeyi gör, sonra Türkçe anlamını aç. 80 A2–B1 kelime, sesli telaffuz, quiz ve kelime koleksiyonu." />
+  <meta name="twitter:image" content="https://qqbuldanli.github.io/wordbridge-a2-b1/preview.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* Theme tokens — Light default, automatic Dark support, plus manual override */
+    :root {
+      --background: #f6f7fb;
+      --content: #f0f2f7;
+      --card: #ffffff;
+      --card-border: #e5e8f0;
+      --border: #dce1ec;
+      --foreground: #0f172a;
+      --muted-foreground: #5b667a;
+      --placeholder: #8a94a6;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f3f5f9;
+      --secondary-foreground: #1e293b;
+      --success: #0f8a5f;
+      --warning: #b4690e;
+      --error: #c83333;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0d1117;
+        --content: #131922;
+        --card: #161d27;
+        --card-border: #222c3b;
+        --border: #273244;
+        --foreground: #e6edf7;
+        --muted-foreground: #96a3b8;
+        --placeholder: #6b778c;
+        --primary: #4f86ff;
+        --primary-foreground: #ffffff;
+        --secondary: #1c2431;
+        --secondary-foreground: #e2e8f0;
+        --success: #2ecc8f;
+        --warning: #f0ad4e;
+        --error: #f16a6a;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.32);
+        --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #0d1117;
+      --content: #131922;
+      --card: #161d27;
+      --card-border: #222c3b;
+      --border: #273244;
+      --foreground: #e6edf7;
+      --muted-foreground: #96a3b8;
+      --placeholder: #6b778c;
+      --primary: #4f86ff;
+      --primary-foreground: #ffffff;
+      --secondary: #1c2431;
+      --secondary-foreground: #e2e8f0;
+      --success: #2ecc8f;
+      --warning: #f0ad4e;
+      --error: #f16a6a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 16px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 24px 24px 48px; }
+    }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .italic { font-style: italic; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--muted-foreground); }
+    .text-primary { color: var(--primary); }
+    .text-fg { color: var(--foreground); }
+    .text-xs { font-size: 12px; line-height: 1.4; }
+    .text-sm { font-size: 14px; line-height: 1.5; }
+    .text-base { font-size: 16px; line-height: 1.4; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; letter-spacing: 0.06em; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .flex-1 { flex: 1 1 0%; }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    @media (min-width: 680px) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Surfaces & Buttons */
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .progress-track {
+      width: 68px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--success);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-primary {
+      background: var(--primary);
+    }
+
+    .soft-pill {
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+      color: var(--foreground);
+      border: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .badge-a2 {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+
+    .badge-b1 {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .badge-collected {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+    }
+
+    .badge-review {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-secondary:hover { background: color-mix(in srgb, var(--foreground) 9%, var(--card)); }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .btn-success {
+      background: color-mix(in srgb, var(--success) 14%, var(--card));
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 38%, transparent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-success:hover { background: color-mix(in srgb, var(--success) 22%, var(--card)); }
+    .btn-success.is-active {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .btn-warn {
+      background: color-mix(in srgb, var(--warning) 14%, var(--card));
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 38%, transparent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-warn:hover { background: color-mix(in srgb, var(--warning) 22%, var(--card)); }
+
+    .btn-reveal {
+      padding: 11px 24px;
+      font-size: 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-icon {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .control-input {
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .control-input::placeholder { color: var(--placeholder); }
+    .control-input:focus {
+      outline: 2px solid color-mix(in srgb, var(--primary) 50%, transparent);
+      outline-offset: 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tablist {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background: color-mix(in srgb, var(--foreground) 7%, transparent);
+    }
+
+    .nav-stats {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    @media (min-width: 640px) {
+      .nav-stats { display: flex; }
+    }
+
+    /* Section stack */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-active {
+      background: color-mix(in srgb, var(--primary) 15%, var(--card));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip-idle {
+      background: var(--card);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-idle:hover {
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--foreground) 6%, var(--card));
+    }
+
+    /* Flashcard Stage */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    @media (min-width: 640px) {
+      .stage-top { padding: 12px 24px; }
+    }
+
+    .stage-meta-left, .stage-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .timer-track {
+      height: 4px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .timer-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width linear;
+    }
+
+    .stage-body {
+      padding: 32px 20px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .stage-body {
+        padding: 40px 32px;
+        min-height: 340px;
+      }
+    }
+
+    .word-title {
+      margin: 8px 0 10px;
+      font-size: 38px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--foreground);
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .word-title { font-size: 48px; }
+    }
+
+    .word-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted-foreground);
+      font-size: 13px;
+    }
+
+    .listen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .listen-pill:hover { opacity: 0.82; }
+
+    .card-divider {
+      margin: 24px 0;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .reveal-placeholder {
+      text-align: center;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .turkish-meaning {
+      margin: 6px 0 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    @media (min-width: 640px) {
+      .turkish-meaning { font-size: 32px; }
+    }
+
+    .example-box {
+      max-width: 560px;
+      width: 100%;
+      margin: 16px auto 0;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      padding: 14px 16px;
+    }
+
+    .example-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .example-en {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--foreground);
+      line-height: 1.5;
+    }
+
+    .example-tr {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .tip-line {
+      margin: 12px auto 0;
+      max-width: 500px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .stage-footer {
+      padding: 14px 16px;
+      background: var(--content);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-footer { padding: 14px 24px; }
+    }
+
+    .stage-footer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-footer .btn-secondary {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .reveal-enter {
+      animation: fadeSlideUp 0.25s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kbd-legend {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 16px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    @media (min-width: 640px) {
+      .kbd-legend { display: flex; }
+    }
+    kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    /* Empty cards */
+    .empty-state {
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .quiz-card { padding: 32px; }
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-progress-track {
+      width: 150px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .quiz-options { grid-template-columns: 1fr 1fr; }
+    }
+
+    .quiz-option {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 12px;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    }
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 16%, var(--card));
+    }
+    .quiz-option.wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 14%, var(--card));
+    }
+
+    .quiz-feedback {
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .quiz-feedback {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Collection */
+    .collection-toolbar {
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .search-row { flex-direction: row; }
+    }
+
+    .search-row input {
+      padding: 9px 14px;
+      font-size: 13px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-selects {
+      display: flex;
+      gap: 8px;
+    }
+    .search-selects select {
+      flex: 1;
+      padding: 8px 10px;
+    }
+
+    .toolbar-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .collection-card {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .row-item {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid var(--card-border);
+      transition: background-color 0.12s ease;
+    }
+    @media (min-width: 640px) {
+      .row-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .row-item:last-child { border-bottom: none; }
+    .row-item:hover { background: color-mix(in srgb, var(--foreground) 3%, transparent); }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .row-actions .btn-success {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .row-meaning {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .reset-link {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .reset-link:hover { color: var(--error); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 480px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding-top: 8px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .desktop-only { display: none; }
+    .mobile-only { display: block; }
+    @media (min-width: 640px) {
+      .desktop-only { display: inline; }
+      .mobile-only { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="min-w-0">
+        <div class="brand-row">
+          <h1 class="brand-title">WordBridge</h1>
+          <span class="badge badge-b1">A2–B1</span>
+        </div>
+        <p class="brand-sub">
+          English word first, Turkish meaning after — collect all <span id="header-total-count" class="tabular font-semibold text-fg">80</span> words.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <div class="surface-card progress-pill">
+          <span class="text-xs text-muted">Collected</span>
+          <div class="progress-track">
+            <div id="global-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="global-progress-text" class="text-xs font-semibold tabular text-fg">0/80</span>
+        </div>
+
+        <button id="share-btn" type="button" class="btn-secondary btn-icon" title="Share link">
+          Paylaş
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="btn-secondary btn-icon" title="Toggle light/dark theme" aria-label="Toggle theme">
+          🌙
+        </button>
+
+        <button id="open-add-modal" type="button" class="btn-primary">
+          + Add Word
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-bar" aria-label="Study views">
+      <div class="surface-card tablist" role="tablist">
+        <button id="tab-study" type="button" role="tab" aria-selected="true" class="tab-btn">
+          Study Cards
+        </button>
+        <button id="tab-quiz" type="button" role="tab" aria-selected="false" class="tab-btn">
+          Quiz
+        </button>
+        <button id="tab-collection" type="button" role="tab" aria-selected="false" class="tab-btn">
+          Collection (<span id="tab-collection-count" class="tabular">80</span>)
+        </button>
+      </div>
+
+      <div class="nav-stats">
+        <span>Saved: <strong id="stat-saved" class="text-fg tabular">0</strong></span>
+        <span>Review: <strong id="stat-review" class="text-fg tabular">0</strong></span>
+      </div>
+    </nav>
+
+    <!-- ==================== VIEW 1: STUDY CARDS ==================== -->
+    <section id="view-study" class="section-stack">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button type="button" data-study-level="ALL" class="study-level-btn chip-active">All</button>
+          <button type="button" data-study-level="A2" class="study-level-btn chip-idle">A2</button>
+          <button type="button" data-study-level="B1" class="study-level-btn chip-idle">B1</button>
+          <select id="study-category" aria-label="Category filter" class="control-input">
+            <option value="ALL">All topics</option>
+          </select>
+          <select id="study-queue" aria-label="Queue filter" class="control-input">
+            <option value="ALL">All words</option>
+            <option value="UNCOLLECTED">Not collected yet</option>
+            <option value="REVIEW">Review again</option>
+            <option value="SAVED">Saved words</option>
+            <option value="COLLECTED">Collected</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="text-xs text-muted" style="display:flex;align-items:center;gap:6px;">
+            <span>Auto-reveal</span>
+            <select id="auto-reveal-select" class="control-input">
+              <option value="0">Manual</option>
+              <option value="2">2s</option>
+              <option value="3">3s</option>
+              <option value="5">5s</option>
+            </select>
+          </label>
+          <button id="shuffle-btn" type="button" class="btn-secondary">Shuffle</button>
+        </div>
+      </div>
+
+      <div id="study-stage" class="stage-card">
+        <div class="stage-top">
+          <div class="stage-meta-left">
+            <span id="card-level-badge" class="badge badge-a2">A2</span>
+            <span id="card-category-label" class="text-xs text-muted truncate">Daily Life</span>
+            <span id="card-status-chip" class="hidden badge"></span>
+          </div>
+          <div class="stage-meta-right">
+            <span id="card-counter" class="text-xs font-medium text-muted tabular">1 / 80</span>
+            <button id="card-save-btn" type="button" class="btn-secondary">☆ Save</button>
+          </div>
+        </div>
+
+        <div class="timer-track">
+          <div id="auto-reveal-bar" class="timer-bar"></div>
+        </div>
+
+        <div class="stage-body">
+          <div class="text-center">
+            <p class="text-xs uppercase font-medium text-muted" style="margin:0;">Step 1 · English Word</p>
+            <h2 id="card-word" class="word-title">habit</h2>
+            <div class="word-meta">
+              <span id="card-pos" class="italic">noun</span>
+              <span>·</span>
+              <span id="card-ipa" class="mono text-xs">/ˈhæbɪt/</span>
+              <button id="card-speak-btn" type="button" class="soft-pill listen-pill" title="Pronounce word">
+                <span>🔊</span>
+                <span>Listen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div id="reveal-placeholder" class="reveal-placeholder">
+            <p class="text-xs text-muted" style="margin:0;">Try to remember the Turkish meaning first, then reveal it.</p>
+            <button id="reveal-btn" type="button" class="btn-primary btn-reveal">Show Turkish Meaning</button>
+            <p id="auto-reveal-hint" class="hidden text-xs text-muted" style="margin:0;"></p>
+          </div>
+
+          <div id="revealed-content" class="hidden reveal-enter">
+            <div class="text-center">
+              <p class="text-xs uppercase font-medium text-muted" style="margin:0;">Step 2 · Turkish Meaning</p>
+              <p id="card-turkish" class="turkish-meaning">alışkanlık</p>
+            </div>
+
+            <div class="example-box">
+              <div class="example-row">
+                <p id="card-example" class="example-en"></p>
+                <button id="card-speak-example-btn" type="button" class="reset-link" title="Listen to example" style="padding:0 4px;">🔊</button>
+              </div>
+              <p id="card-example-tr" class="example-tr"></p>
+            </div>
+
+            <p id="card-tip" class="tip-line"></p>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div class="stage-footer-group">
+            <button id="prev-card-btn" type="button" class="btn-secondary">← Previous</button>
+            <button id="next-card-btn" type="button" class="btn-secondary">Next →</button>
+          </div>
+          <div class="stage-footer-group">
+            <button id="review-again-btn" type="button" class="btn-warn">Practice Again</button>
+            <button id="collect-btn" type="button" class="btn-success">✓ Collect Word</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="study-empty" class="hidden surface-card empty-state">
+        <p class="text-base font-semibold" style="margin:0;">No words match this filter</p>
+        <p class="text-sm text-muted" style="margin:0;">Try switching the topic, level, or queue filter to keep practicing.</p>
+        <button id="study-reset-filters-btn" type="button" class="btn-primary" style="margin-top:4px;">Show All Words</button>
+      </div>
+
+      <div class="kbd-legend">
+        <span><kbd class="soft-pill">Space</kbd> Reveal / Next</span>
+        <span><kbd class="soft-pill">←</kbd> <kbd class="soft-pill">→</kbd> Navigate</span>
+        <span><kbd class="soft-pill">C</kbd> Collect</span>
+        <span><kbd class="soft-pill">R</kbd> Practice again</span>
+        <span><kbd class="soft-pill">L</kbd> Listen</span>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden section-stack">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button type="button" data-quiz-level="ALL" class="quiz-level-btn chip-active">All</button>
+          <button type="button" data-quiz-level="A2" class="quiz-level-btn chip-idle">A2</button>
+          <button type="button" data-quiz-level="B1" class="quiz-level-btn chip-idle">B1</button>
+        </div>
+
+        <div class="filter-group text-xs text-muted" style="gap:12px;">
+          <span>Score: <strong id="quiz-score" class="text-fg tabular">0</strong></span>
+          <span>Streak: <strong id="quiz-streak" class="text-fg tabular">0</strong></span>
+          <button id="quiz-restart-btn" type="button" class="btn-secondary">New Round</button>
+        </div>
+      </div>
+
+      <div id="quiz-card" class="surface-card quiz-card">
+        <div class="quiz-top">
+          <span id="quiz-progress-label" class="text-xs font-medium text-muted tabular">Question 1 of 10</span>
+          <div class="quiz-progress-track">
+            <div id="quiz-progress-bar" class="progress-fill progress-fill-primary" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div class="text-center" style="padding:8px 0;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+            <span id="quiz-level-badge" class="badge badge-a2">A2</span>
+            <span id="quiz-pos" class="text-xs text-muted italic">verb</span>
+          </div>
+          <h2 id="quiz-word" class="word-title" style="font-size:36px;">borrow</h2>
+          <div class="word-meta">
+            <span id="quiz-ipa" class="mono text-xs">/ˈbɒrəʊ/</span>
+            <button id="quiz-speak-btn" type="button" class="soft-pill listen-pill">🔊 Listen</button>
+          </div>
+          <p class="text-xs text-muted" style="margin:10px 0 0;">Choose the correct Turkish meaning:</p>
+        </div>
+
+        <div id="quiz-options" class="quiz-options"></div>
+
+        <div id="quiz-feedback" class="hidden reveal-enter quiz-feedback">
+          <div>
+            <p id="quiz-feedback-title" class="text-sm font-semibold" style="margin:0;"></p>
+            <p id="quiz-feedback-example" class="text-xs text-muted" style="margin:4px 0 0;"></p>
+          </div>
+          <button id="quiz-next-btn" type="button" class="btn-primary">Next Question →</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="hidden surface-card empty-state" style="padding:40px 24px;">
+        <p class="text-xs uppercase font-medium text-muted" style="margin:0;">Round Complete</p>
+        <h2 id="quiz-final-score" class="word-title tabular" style="font-size:40px;margin:4px 0;">8 / 10</h2>
+        <p id="quiz-final-message" class="text-sm text-muted" style="margin:0;max-width:420px;"></p>
+        <div class="filter-group" style="margin-top:10px;">
+          <button id="quiz-play-again-btn" type="button" class="btn-primary" style="padding:10px 20px;font-size:13px;">Play Another Round</button>
+          <button id="quiz-to-collection-btn" type="button" class="btn-secondary" style="padding:10px 20px;font-size:13px;">Open Collection</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: COLLECTION ==================== -->
+    <section id="view-collection" class="hidden section-stack">
+      <div class="surface-card collection-toolbar">
+        <div class="search-row">
+          <input id="collection-search" type="search" placeholder="Search English word, Turkish meaning, or example..." class="control-input" />
+          <div class="search-selects">
+            <select id="collection-category" aria-label="Filter collection by topic" class="control-input">
+              <option value="ALL">All topics</option>
+            </select>
+            <select id="collection-status" aria-label="Filter collection by status" class="control-input">
+              <option value="ALL">All status</option>
+              <option value="COLLECTED">Collected</option>
+              <option value="UNCOLLECTED">Not collected</option>
+              <option value="REVIEW">Review again</option>
+              <option value="SAVED">Saved</option>
+              <option value="CUSTOM">Added by me</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-sub">
+          <div class="filter-group">
+            <button type="button" data-col-level="ALL" class="col-level-btn chip-active">All</button>
+            <button type="button" data-col-level="A2" class="col-level-btn chip-idle">A2</button>
+            <button type="button" data-col-level="B1" class="col-level-btn chip-idle">B1</button>
+            <span id="collection-showing-count" class="text-xs text-muted tabular" style="margin-left:4px;">80 words</span>
+          </div>
+
+          <div class="filter-group">
+            <button id="toggle-hide-tr-btn" type="button" class="btn-secondary">Hide Turkish</button>
+            <button id="export-csv-btn" type="button" class="btn-secondary">Export CSV</button>
+            <button id="reset-progress-btn" type="button" class="reset-link">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card collection-card">
+        <div id="collection-list"></div>
+        <div id="collection-empty" class="hidden empty-state">
+          <p class="text-sm text-muted" style="margin:0;">No matching words found. Try clearing your search or adding a new word.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      WordBridge A2–B1 · Önce İngilizce, sonra Türkçe · İlerleme tarayıcınızda otomatik kaydedilir.
+    </footer>
+  </div>
+
+  <!-- Add Custom Word Modal -->
+  <div id="add-modal" class="hidden modal-backdrop">
+    <div class="surface-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <div class="modal-header">
+        <h3 id="add-modal-title">Add New Word to Collection</h3>
+        <button id="close-add-modal" type="button" class="reset-link" aria-label="Close">✕</button>
+      </div>
+
+      <form id="add-word-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>English word *</span>
+            <input id="new-word" type="text" required placeholder="e.g. curious" class="control-input" />
+          </label>
+          <label class="field">
+            <span>Turkish meaning *</span>
+            <input id="new-tr" type="text" required placeholder="e.g. meraklı" class="control-input" />
+          </label>
+        </div>
+
+        <div class="form-grid-3">
+          <label class="field">
+            <span>Level</span>
+            <select id="new-level" class="control-input">
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Type</span>
+            <select id="new-pos" class="control-input">
+              <option value="noun">noun</option>
+              <option value="verb">verb</option>
+              <option value="adj">adj</option>
+              <option value="adv">adv</option>
+              <option value="phrase">phrase</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Topic</span>
+            <select id="new-category" class="control-input"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Example sentence (optional)</span>
+          <input id="new-example" type="text" placeholder="e.g. She is curious about new cultures." class="control-input" />
+        </label>
+
+        <label class="field">
+          <span>Example Turkish translation (optional)</span>
+          <input id="new-example-tr" type="text" placeholder="e.g. Yeni kültürler hakkında meraklıdır." class="control-input" />
+        </label>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button id="cancel-add-modal" type="button" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save to Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden toast"></div>
+
+  <script>
+    const BASE_WORDS = [
+      // === A2: Daily Life & Routines (7) ===
+      { id: 1, word: "habit", pos: "noun", level: "A2", ipa: "/ˈhæbɪt/", tr: "alışkanlık", category: "Daily Life", example: "Reading before sleep is a good habit.", exampleTr: "Uyumadan önce kitap okumak iyi bir alışkanlıktır.", tip: "Similar to: custom, routine" },
+      { id: 2, word: "routine", pos: "noun", level: "A2", ipa: "/ruːˈtiːn/", tr: "rutin, günlük düzen", category: "Daily Life", example: "My morning routine takes about thirty minutes.", exampleTr: "Sabah rutinim yaklaşık otuz dakika sürer.", tip: "Things you do the same way every day" },
+      { id: 3, word: "borrow", pos: "verb", level: "A2", ipa: "/ˈbɒrəʊ/", tr: "ödünç almak", category: "Daily Life", example: "Can I borrow your umbrella for today?", exampleTr: "Bugünlük şemsiyeni ödünç alabilir miyim?", tip: "Opposite of: lend (borrow = take, lend = give)" },
+      { id: 4, word: "lend", pos: "verb", level: "A2", ipa: "/lend/", tr: "ödünç vermek", category: "Daily Life", example: "Could you lend me a pen for a minute?", exampleTr: "Bir dakikalığına bana bir kalem ödünç verebilir misin?", tip: "Opposite of: borrow" },
+      { id: 5, word: "chore", pos: "noun", level: "A2", ipa: "/tʃɔːr/", tr: "ev işi, günlük görev", category: "Daily Life", example: "Washing the dishes is my least favorite chore.", exampleTr: "Bulaşık yıkamak en sevmediğim ev işidir.", tip: "Usually plural: household chores" },
+      { id: 6, word: "tidy", pos: "adj", level: "A2", ipa: "/ˈtaɪdi/", tr: "düzenli, derli toplu", category: "Daily Life", example: "Keep your desk tidy so you can focus better.", exampleTr: "Daha iyi odaklanabilmek için masanı düzenli tut.", tip: "Opposite: messy" },
+      { id: 7, word: "queue", pos: "noun", level: "A2", ipa: "/kjuː/", tr: "sıra, kuyruk", category: "Daily Life", example: "There was a long queue outside the bakery.", exampleTr: "Fırının önünde uzun bir kuyruk vardı.", tip: "US English equivalent: line" },
+
+      // === A2: Travel & Places (7) ===
+      { id: 8, word: "luggage", pos: "noun", level: "A2", ipa: "/ˈlʌɡɪdʒ/", tr: "bagaj, bavul", category: "Travel & Places", example: "Don't leave your luggage unattended at the station.", exampleTr: "İstasyonda bagajını başıboş bırakma.", tip: "Uncountable noun (no 'luggages')" },
+      { id: 9, word: "flight", pos: "noun", level: "A2", ipa: "/flaɪt/", tr: "uçuş", category: "Travel & Places", example: "Our flight to Istanbul leaves at 9:15 a.m.", exampleTr: "İstanbul uçuşumuz sabah 9:15'te kalkıyor.", tip: "Noun from the verb 'fly'" },
+      { id: 10, word: "journey", pos: "noun", level: "A2", ipa: "/ˈdʒɜːni/", tr: "yolculuk", category: "Travel & Places", example: "The train journey along the coast was relaxing.", exampleTr: "Kıyı boyunca yapılan tren yolculuğu rahatlatıcıydı.", tip: "Focuses on traveling from A to B" },
+      { id: 11, word: "platform", pos: "noun", level: "A2", ipa: "/ˈplætfɔːm/", tr: "peron", category: "Travel & Places", example: "The next train arrives at platform four.", exampleTr: "Bir sonraki tren dördüncü perona geliyor.", tip: "Used for trains and metros" },
+      { id: 12, word: "souvenir", pos: "noun", level: "A2", ipa: "/ˌsuːvəˈnɪər/", tr: "hediyelik eşya", category: "Travel & Places", example: "I bought a small magnet as a souvenir from Rome.", exampleTr: "Roma'dan hediyelik eşya olarak küçük bir mıknatıs aldım.", tip: "Something to remember a trip" },
+      { id: 13, word: "crowded", pos: "adj", level: "A2", ipa: "/ˈkraʊdɪd/", tr: "kalabalık", category: "Travel & Places", example: "The subway is very crowded during rush hour.", exampleTr: "İş çıkış saatinde metro çok kalabalık olur.", tip: "From 'crowd' (kalabalık)" },
+      { id: 14, word: "nearby", pos: "adj", level: "A2", ipa: "/ˌnɪəˈbaɪ/", tr: "yakında, yakınlardaki", category: "Travel & Places", example: "Let's have lunch at a nearby café.", exampleTr: "Yakınlardaki bir kafede öğle yemeği yiyelim.", tip: "Similar to: close by" },
+
+      // === A2: Work & Study (7) ===
+      { id: 15, word: "schedule", pos: "noun", level: "A2", ipa: "/ˈʃedjuːl/", tr: "program, çizelge", category: "Work & Study", example: "I have a busy schedule this week.", exampleTr: "Bu hafta yoğun bir programım var.", tip: "Also used as a verb: schedule a meeting" },
+      { id: 16, word: "colleague", pos: "noun", level: "A2", ipa: "/ˈkɒliːɡ/", tr: "iş arkadaşı", category: "Work & Study", example: "My colleague helped me finish the report on time.", exampleTr: "İş arkadaşım raporu zamanında bitirmeme yardım etti.", tip: "Similar to: coworker" },
+      { id: 17, word: "mistake", pos: "noun", level: "A2", ipa: "/mɪˈsteɪk/", tr: "hata, yanlış", category: "Work & Study", example: "Everyone makes mistakes when learning a language.", exampleTr: "Bir dil öğrenirken herkes hata yapar.", tip: "Collocation: make a mistake" },
+      { id: 18, word: "prepare", pos: "verb", level: "A2", ipa: "/prɪˈpeər/", tr: "hazırlamak, hazırlanmak", category: "Work & Study", example: "I need to prepare for my English exam tomorrow.", exampleTr: "Yarınki İngilizce sınavım için hazırlanmam gerekiyor.", tip: "Collocation: prepare for + noun" },
+      { id: 19, word: "explain", pos: "verb", level: "A2", ipa: "/ɪkˈspleɪn/", tr: "açıklamak", category: "Work & Study", example: "Could you explain that grammar rule again?", exampleTr: "O dilbilgisi kuralını tekrar açıklayabilir misin?", tip: "Noun form: explanation" },
+      { id: 20, word: "improve", pos: "verb", level: "A2", ipa: "/ɪmˈpruːv/", tr: "geliştirmek, iyileştirmek", category: "Work & Study", example: "Practicing daily will improve your speaking fast.", exampleTr: "Her gün pratik yapmak konuşmanı hızla geliştirir.", tip: "Noun form: improvement" },
+      { id: 21, word: "useful", pos: "adj", level: "A2", ipa: "/ˈjuːsfl/", tr: "faydalı, kullanışlı", category: "Work & Study", example: "This dictionary app is really useful for students.", exampleTr: "Bu sözlük uygulaması öğrenciler için gerçekten faydalı.", tip: "Opposite: useless" },
+
+      // === A2: Feelings & Personality (7) ===
+      { id: 22, word: "excited", pos: "adj", level: "A2", ipa: "/ɪkˈsaɪtɪd/", tr: "heyecanlı", category: "Feelings", example: "She is excited about starting her new job.", exampleTr: "Yeni işine başlayacağı için heyecanlı.", tip: "Person feels excited; event is exciting" },
+      { id: 23, word: "nervous", pos: "adj", level: "A2", ipa: "/ˈnɜːvəs/", tr: "gergin, endişeli", category: "Feelings", example: "I always feel nervous before a presentation.", exampleTr: "Bir sunumdan önce her zaman gergin hissederim.", tip: "Similar to: anxious, worried" },
+      { id: 24, word: "polite", pos: "adj", level: "A2", ipa: "/pəˈlaɪt/", tr: "kibar, nazik", category: "Feelings", example: "The waiter was very polite and helpful.", exampleTr: "Garson çok kibar ve yardımseverdi.", tip: "Opposite: rude / impolite" },
+      { id: 25, word: "honest", pos: "adj", level: "A2", ipa: "/ˈɒnɪst/", tr: "dürüst", category: "Feelings", example: "To be honest, I prefer tea over coffee.", exampleTr: "Dürüst olmak gerekirse kahve yerine çayı tercih ederim.", tip: "Silent 'h' at the start!" },
+      { id: 26, word: "curious", pos: "adj", level: "A2", ipa: "/ˈkjʊəriəs/", tr: "meraklı", category: "Feelings", example: "Children are naturally curious about the world.", exampleTr: "Çocuklar dünya hakkında doğaları gereği meraklıdır.", tip: "Collocation: curious about" },
+      { id: 27, word: "lonely", pos: "adj", level: "A2", ipa: "/ˈləʊnli/", tr: "yalnız, kimsesiz", category: "Feelings", example: "He felt lonely after moving to a new city.", exampleTr: "Yeni bir şehre taşındıktan sonra kendini yalnız hissetti.", tip: "Emotion; 'alone' just means by yourself" },
+      { id: 28, word: "brave", pos: "adj", level: "A2", ipa: "/breɪv/", tr: "cesur", category: "Feelings", example: "It was brave of you to speak in front of everyone.", exampleTr: "Herkesin önünde konuşman cesurcaydı.", tip: "Similar to: courageous" },
+
+      // === A2: Health & Nature (6) ===
+      { id: 29, word: "healthy", pos: "adj", level: "A2", ipa: "/ˈhelθi/", tr: "sağlıklı", category: "Health & Nature", example: "Eating vegetables helps you stay healthy.", exampleTr: "Sebze yemek sağlıklı kalmana yardımcı olur.", tip: "Noun: health" },
+      { id: 30, word: "medicine", pos: "noun", level: "A2", ipa: "/ˈmedɪsɪn/", tr: "ilaç, tıp", category: "Health & Nature", example: "Take this medicine twice a day after meals.", exampleTr: "Bu ilacı yemeklerden sonra günde iki kez al.", tip: "Collocation: take medicine" },
+      { id: 31, word: "weather", pos: "noun", level: "A2", ipa: "/ˈweðər/", tr: "hava durumu", category: "Health & Nature", example: "The weather is sunny and warm today.", exampleTr: "Bugün hava güneşli ve ılık.", tip: "Short-term; 'climate' is long-term" },
+      { id: 32, word: "forest", pos: "noun", level: "A2", ipa: "/ˈfɒrɪst/", tr: "orman", category: "Health & Nature", example: "We walked through a quiet pine forest.", exampleTr: "Sessiz bir çam ormanında yürüdük.", tip: "Larger than 'woods'" },
+      { id: 33, word: "island", pos: "noun", level: "A2", ipa: "/ˈaɪlənd/", tr: "ada", category: "Health & Nature", example: "We took a boat to a small island near the coast.", exampleTr: "Kıyıya yakın küçük bir adaya tekneyle gittik.", tip: "Silent 's' in pronunciation!" },
+      { id: 34, word: "season", pos: "noun", level: "A2", ipa: "/ˈsiːzn/", tr: "mevsim", category: "Health & Nature", example: "Autumn is my favorite season of the year.", exampleTr: "Sonbahar yılın en sevdiğim mevsimidir.", tip: "Spring, summer, autumn, winter" },
+
+      // === A2: Actions & Verbs (6) ===
+      { id: 35, word: "arrive", pos: "verb", level: "A2", ipa: "/əˈraɪv/", tr: "varmak, ulaşmak", category: "Actions", example: "We will arrive at the hotel around six.", exampleTr: "Saat altı civarında otele varacağız.", tip: "arrive in (city/country), arrive at (place)" },
+      { id: 36, word: "choose", pos: "verb", level: "A2", ipa: "/tʃuːz/", tr: "seçmek", category: "Actions", example: "You can choose any seat you like.", exampleTr: "İstediğin herhangi bir koltuğu seçebilirsin.", tip: "Past forms: chose / chosen" },
+      { id: 37, word: "forget", pos: "verb", level: "A2", ipa: "/fəˈɡet/", tr: "unutmak", category: "Actions", example: "Don't forget to lock the front door.", exampleTr: "Ön kapıyı kilitlemeyi unutma.", tip: "Opposite: remember" },
+      { id: 38, word: "notice", pos: "verb", level: "A2", ipa: "/ˈnəʊtɪs/", tr: "fark etmek", category: "Actions", example: "Did you notice that she changed her hairstyle?", exampleTr: "Saç stilini değiştirdiğini fark ettin mi?", tip: "Similar to: spot, observe" },
+      { id: 39, word: "promise", pos: "verb", level: "A2", ipa: "/ˈprɒmɪs/", tr: "söz vermek", category: "Actions", example: "I promise I will call you as soon as I land.", exampleTr: "İner inmez seni arayacağıma söz veriyorum.", tip: "Collocation: keep a promise" },
+      { id: 40, word: "share", pos: "verb", level: "A2", ipa: "/ʃeər/", tr: "paylaşmak", category: "Actions", example: "Thank you for sharing your notes with me.", exampleTr: "Notlarını benimle paylaştığın için teşekkür ederim.", tip: "Collocation: share something with someone" },
+
+      // === B1: Daily Life & Routines (7) ===
+      { id: 41, word: "affordable", pos: "adj", level: "B1", ipa: "/əˈfɔːdəbl/", tr: "uygun fiyatlı", category: "Daily Life", example: "We found an affordable apartment near the center.", exampleTr: "Merkeze yakın uygun fiyatlı bir daire bulduk.", tip: "From 'afford' (gücü yetmek)" },
+      { id: 42, word: "convenient", pos: "adj", level: "B1", ipa: "/kənˈviːniənt/", tr: "elverişli, pratik", category: "Daily Life", example: "Living next to the metro station is very convenient.", exampleTr: "Metro istasyonunun yanında yaşamak çok pratiktir.", tip: "Opposite: inconvenient" },
+      { id: 43, word: "delay", pos: "noun", level: "B1", ipa: "/dɪˈleɪ/", tr: "gecikme, erteleme", category: "Daily Life", example: "There was a two-hour delay because of the fog.", exampleTr: "Sis yüzünden iki saatlik bir gecikme oldu.", tip: "Also a verb: delay a flight" },
+      { id: 44, word: "essential", pos: "adj", level: "B1", ipa: "/ɪˈsenʃl/", tr: "temel, gerekli", category: "Daily Life", example: "Drinking enough water is essential for energy.", exampleTr: "Yeterli su içmek enerji için çok gereklidir.", tip: "Stronger than 'important'" },
+      { id: 45, word: "household", pos: "noun", level: "B1", ipa: "/ˈhaʊshəʊld/", tr: "ev halkı, hane", category: "Daily Life", example: "Every household in the neighborhood recycles paper.", exampleTr: "Mahalledeki her hane kağıt geri dönüşümü yapıyor.", tip: "People living together in one home" },
+      { id: 46, word: "lifestyle", pos: "noun", level: "B1", ipa: "/ˈlaɪfstaɪl/", tr: "yaşam tarzı", category: "Daily Life", example: "Walking to work supports an active lifestyle.", exampleTr: "İşe yürüyerek gitmek aktif bir yaşam tarzını destekler.", tip: "Compound word: life + style" },
+      { id: 47, word: "reliable", pos: "adj", level: "B1", ipa: "/rɪˈlaɪəbl/", tr: "güvenilir", category: "Daily Life", example: "She is a reliable friend who always keeps her word.", exampleTr: "Her zaman sözünü tutan güvenilir bir arkadaştır.", tip: "From 'rely on' (güvenmek)" },
+
+      // === B1: Travel & Places (7) ===
+      { id: 48, word: "accommodation", pos: "noun", level: "B1", ipa: "/əˌkɒməˈdeɪʃn/", tr: "konaklama", category: "Travel & Places", example: "We booked our accommodation two months early.", exampleTr: "Konaklamamızı iki ay önceden ayırttık.", tip: "Hotel, hostel, apartment, etc." },
+      { id: 49, word: "border", pos: "noun", level: "B1", ipa: "/ˈbɔːdər/", tr: "sınır", category: "Travel & Places", example: "We showed our passports when crossing the border.", exampleTr: "Sınırı geçerken pasaportlarımızı gösterdik.", tip: "Line between two countries" },
+      { id: 50, word: "customs", pos: "noun", level: "B1", ipa: "/ˈkʌstəmz/", tr: "gümrük", category: "Travel & Places", example: "It took twenty minutes to go through customs.", exampleTr: "Gümrükten geçmek yirmi dakika sürdü.", tip: "Always plural at airports/borders" },
+      { id: 51, word: "destination", pos: "noun", level: "B1", ipa: "/ˌdestɪˈneɪʃn/", tr: "varış noktası, hedef", category: "Travel & Places", example: "Cappadocia is a popular tourist destination.", exampleTr: "Kapadokya popüler bir turistik varış noktasıdır.", tip: "Where your journey ends" },
+      { id: 52, word: "explore", pos: "verb", level: "B1", ipa: "/ɪkˈsplɔːr/", tr: "keşfetmek", category: "Travel & Places", example: "We spent the weekend exploring the old town.", exampleTr: "Hafta sonunu eski şehri keşfederek geçirdik.", tip: "Noun: explorer / exploration" },
+      { id: 53, word: "route", pos: "noun", level: "B1", ipa: "/ruːt/", tr: "rota, güzergâh", category: "Travel & Places", example: "The map suggested a faster route home.", exampleTr: "Harita eve daha hızlı bir rota önerdi.", tip: "Way from one place to another" },
+      { id: 54, word: "scenery", pos: "noun", level: "B1", ipa: "/ˈsiːnəri/", tr: "manzara", category: "Travel & Places", example: "The mountain scenery from the window was amazing.", exampleTr: "Pencereden görünen dağ manzarası harikaydı.", tip: "Uncountable noun" },
+
+      // === B1: Work & Study (7) ===
+      { id: 55, word: "achieve", pos: "verb", level: "B1", ipa: "/əˈtʃiːv/", tr: "başarmak, elde etmek", category: "Work & Study", example: "With steady practice, you can achieve your goal.", exampleTr: "Düzenli pratikle hedefine ulaşabilirsin.", tip: "Noun: achievement (başarı)" },
+      { id: 56, word: "assignment", pos: "noun", level: "B1", ipa: "/əˈsaɪnmənt/", tr: "ödev, görev", category: "Work & Study", example: "Our history assignment is due on Friday.", exampleTr: "Tarih ödevimiz cuma günü teslim edilecek.", tip: "Used for school or work tasks" },
+      { id: 57, word: "deadline", pos: "noun", level: "B1", ipa: "/ˈdedlaɪn/", tr: "son teslim tarihi", category: "Work & Study", example: "I worked late to meet the project deadline.", exampleTr: "Projenin son teslim tarihine yetişmek için geç saatlere kadar çalıştım.", tip: "Collocation: meet / miss a deadline" },
+      { id: 58, word: "experience", pos: "noun", level: "B1", ipa: "/ɪkˈspɪəriəns/", tr: "deneyim, tecrübe", category: "Work & Study", example: "Studying abroad was an unforgettable experience.", exampleTr: "Yurt dışında okumak unutulmaz bir deneyimdi.", tip: "Uncountable for skill; countable for events" },
+      { id: 59, word: "opportunity", pos: "noun", level: "B1", ipa: "/ˌɒpəˈtjuːnəti/", tr: "fırsat, imkân", category: "Work & Study", example: "This internship is a great opportunity to learn.", exampleTr: "Bu staj öğrenmek için harika bir fırsat.", tip: "Similar to: chance" },
+      { id: 60, word: "responsibility", pos: "noun", level: "B1", ipa: "/rɪˌspɒnsəˈbɪləti/", tr: "sorumluluk", category: "Work & Study", example: "Managing the team is her main responsibility.", exampleTr: "Ekibi yönetmek onun temel sorumluluğudur.", tip: "Adjective: responsible" },
+      { id: 61, word: "salary", pos: "noun", level: "B1", ipa: "/ˈsæləri/", tr: "maaş", category: "Work & Study", example: "The company offers a competitive monthly salary.", exampleTr: "Şirket rekabetçi bir aylık maaş sunuyor.", tip: "Paid monthly/yearly (vs. hourly wage)" },
+
+      // === B1: Feelings & Personality (7) ===
+      { id: 62, word: "anxious", pos: "adj", level: "B1", ipa: "/ˈæŋkʃəs/", tr: "kaygılı, endişeli", category: "Feelings", example: "He felt anxious while waiting for the exam results.", exampleTr: "Sınav sonuçlarını beklerken kaygılı hissetti.", tip: "Noun: anxiety (kaygı)" },
+      { id: 63, word: "confident", pos: "adj", level: "B1", ipa: "/ˈkɒnfɪdənt/", tr: "özgüvenli", category: "Feelings", example: "You sound much more confident when you speak English.", exampleTr: "İngilizce konuşurken çok daha özgüvenli görünüyorsun.", tip: "Noun: confidence" },
+      { id: 64, word: "disappointed", pos: "adj", level: "B1", ipa: "/ˌdɪsəˈpɔɪntɪd/", tr: "hayal kırıklığına uğramış", category: "Feelings", example: "We were disappointed when the concert was canceled.", exampleTr: "Konser iptal edilince hayal kırıklığına uğradık.", tip: "Movie = disappointing; You = disappointed" },
+      { id: 65, word: "generous", pos: "adj", level: "B1", ipa: "/ˈdʒenərəs/", tr: "cömert", category: "Feelings", example: "It was generous of them to pay for dinner.", exampleTr: "Akşam yemeğini ödemeleri çok cömertçeydi.", tip: "Opposite: stingy / selfish" },
+      { id: 66, word: "grateful", pos: "adj", level: "B1", ipa: "/ˈɡreɪtfl/", tr: "minnettar", category: "Feelings", example: "I am really grateful for all your support.", exampleTr: "Tüm desteğin için gerçekten minnettarım.", tip: "Collocation: grateful for / to" },
+      { id: 67, word: "patient", pos: "adj", level: "B1", ipa: "/ˈpeɪʃnt/", tr: "sabırlı", category: "Feelings", example: "Be patient; learning new words takes time.", exampleTr: "Sabırlı ol; yeni kelimeler öğrenmek zaman alır.", tip: "As a noun, 'patient' means hasta" },
+      { id: 68, word: "proud", pos: "adj", level: "B1", ipa: "/praʊd/", tr: "gururlu", category: "Feelings", example: "Her parents were proud of her progress.", exampleTr: "Ailesi onun gelişimiyle gurur duydu.", tip: "Collocation: proud of" },
+
+      // === B1: Health & Nature (6) ===
+      { id: 69, word: "climate", pos: "noun", level: "B1", ipa: "/ˈklaɪmət/", tr: "iklim", category: "Health & Nature", example: "The Mediterranean climate has mild winters.", exampleTr: "Akdeniz ikliminde kışlar ılıman geçer.", tip: "Long-term weather pattern of a region" },
+      { id: 70, word: "environment", pos: "noun", level: "B1", ipa: "/ɪnˈvaɪrənmənt/", tr: "çevre", category: "Health & Nature", example: "Using cloth bags helps protect the environment.", exampleTr: "Bez çanta kullanmak çevreyi korumaya yardımcı olur.", tip: "Adjective: environmental" },
+      { id: 71, word: "pollution", pos: "noun", level: "B1", ipa: "/pəˈluːʃn/", tr: "kirlilik", category: "Health & Nature", example: "Public transport reduces air pollution in cities.", exampleTr: "Toplu taşıma şehirlerde hava kirliliğini azaltır.", tip: "Verb: pollute" },
+      { id: 72, word: "recover", pos: "verb", level: "B1", ipa: "/rɪˈkʌvər/", tr: "iyileşmek, toparlanmak", category: "Health & Nature", example: "It took her a week to recover from the flu.", exampleTr: "Gripten iyileşmesi bir hafta sürdü.", tip: "Collocation: recover from" },
+      { id: 73, word: "recycle", pos: "verb", level: "B1", ipa: "/ˌriːˈsaɪkl/", tr: "geri dönüştürmek", category: "Health & Nature", example: "Please recycle glass bottles and paper.", exampleTr: "Lütfen cam şişeleri ve kağıtları geri dönüştürün.", tip: "re- (again) + cycle" },
+      { id: 74, word: "symptom", pos: "noun", level: "B1", ipa: "/ˈsɪmptəm/", tr: "belirti, semptom", category: "Health & Nature", example: "A sore throat is a common symptom of a cold.", exampleTr: "Boğaz ağrısı soğuk algınlığının yaygın bir belirtisidir.", tip: "Sign of an illness" },
+
+      // === B1: Actions & Verbs (6) ===
+      { id: 75, word: "avoid", pos: "verb", level: "B1", ipa: "/əˈvɔɪd/", tr: "kaçınmak, uzak durmak", category: "Actions", example: "Try to avoid drinking coffee late at night.", exampleTr: "Gece geç saatte kahve içmekten kaçınmaya çalış.", tip: "Followed by verb + -ing (avoid doing)" },
+      { id: 76, word: "compare", pos: "verb", level: "B1", ipa: "/kəmˈpeər/", tr: "karşılaştırmak", category: "Actions", example: "Always compare prices before buying online.", exampleTr: "Çevrimiçi alışveriş yapmadan önce fiyatları karşılaştır.", tip: "Noun: comparison" },
+      { id: 77, word: "encourage", pos: "verb", level: "B1", ipa: "/ɪnˈkʌrɪdʒ/", tr: "cesaretlendirmek, teşvik etmek", category: "Actions", example: "My teacher encourages us to speak every day.", exampleTr: "Öğretmenimiz bizi her gün konuşmaya teşvik eder.", tip: "Contains 'courage' (cesaret)" },
+      { id: 78, word: "manage", pos: "verb", level: "B1", ipa: "/ˈmænɪdʒ/", tr: "yönetmek, başarmak", category: "Actions", example: "She managed to finish the whole book in two days.", exampleTr: "Tüm kitabı iki günde bitirmeyi başardı.", tip: "manage to + verb = succeed in doing" },
+      { id: 79, word: "recommend", pos: "verb", level: "B1", ipa: "/ˌrekəˈmend/", tr: "tavsiye etmek, önermek", category: "Actions", example: "Can you recommend a good English podcast?", exampleTr: "İyi bir İngilizce podcast tavsiye edebilir misin?", tip: "Noun: recommendation" },
+      { id: 80, word: "support", pos: "verb", level: "B1", ipa: "/səˈpɔːt/", tr: "desteklemek", category: "Actions", example: "Friends support each other during difficult times.", exampleTr: "Arkadaşlar zor zamanlarda birbirini destekler.", tip: "Same spelling as the noun" }
+    ];
+
+    const CATEGORIES = ["Daily Life", "Travel & Places", "Work & Study", "Feelings", "Health & Nature", "Actions"];
+    const STORAGE_KEY = "wordbridge_a2_b1_state_v1";
+
+    const defaultState = {
+      collectedIds: [],
+      reviewIds: [],
+      savedIds: [],
+      customWords: [],
+      nextCustomId: 1001,
+      autoRevealSec: 0,
+      theme: "auto"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          collectedIds: Array.isArray(parsed.collectedIds) ? parsed.collectedIds : [],
+          reviewIds: Array.isArray(parsed.reviewIds) ? parsed.reviewIds : [],
+          savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
+          customWords: Array.isArray(parsed.customWords) ? parsed.customWords : [],
+          nextCustomId: typeof parsed.nextCustomId === "number" ? parsed.nextCustomId : 1001,
+          autoRevealSec: typeof parsed.autoRevealSec === "number" ? parsed.autoRevealSec : 0,
+          theme: parsed.theme === "light" || parsed.theme === "dark" ? parsed.theme : "auto"
+        };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "study";
+    let studyLevel = "ALL";
+    let studyCategory = "ALL";
+    let studyQueue = "ALL";
+    let studyDeck = [];
+    let currentCardIndex = 0;
+    let isRevealed = false;
+    let autoRevealTimeout = null;
+
+    let colLevel = "ALL";
+    let hideTurkishInList = false;
+    let revealedRowIds = new Set();
+
+    let quizLevel = "ALL";
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
+
+    // Theme handling
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle-btn");
+      if (state.theme === "light" || state.theme === "dark") {
+        root.setAttribute("data-theme", state.theme);
+        btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      } else {
+        root.removeAttribute("data-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        btn.textContent = prefersDark ? "☀️" : "🌙";
+      }
+    }
+
+    function toggleTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const currentIsDark = state.theme === "dark" || (state.theme === "auto" && prefersDark);
+      state.theme = currentIsDark ? "light" : "dark";
+      saveState();
+      applyTheme();
+    }
+
+    function getAllWords() {
+      return [...BASE_WORDS, ...state.customWords];
+    }
+    function isCollected(id) { return state.collectedIds.includes(id); }
+    function isReview(id) { return state.reviewIds.includes(id); }
+    function isSaved(id) { return state.savedIds.includes(id); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    async function shareApp() {
+      const url = window.location.href;
+      const shareData = {
+        title: "WordBridge — A2–B1 İngilizce–Türkçe",
+        text: "Önce İngilizce kelimeyi gör, sonra Türkçe anlamını aç. 80 A2–B1 kelime, sesli telaffuz ve quiz:",
+        url
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Bağlantı kopyalandı! WhatsApp'ta paylaşabilirsin.");
+      } catch {
+        showToast("Bağlantıyı adres çubuğundan kopyalayabilirsin.");
+      }
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Audio pronunciation is not supported in this browser.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch {
+        showToast("Could not play audio.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function populateCategorySelects() {
+      const studyCat = document.getElementById("study-category");
+      const colCat = document.getElementById("collection-category");
+      const newCat = document.getElementById("new-category");
+      CATEGORIES.forEach(cat => {
+        [studyCat, colCat, newCat].forEach(sel => {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function updateGlobalStats() {
+      const all = getAllWords();
+      const total = all.length;
+      const collected = state.collectedIds.filter(id => all.some(w => w.id === id)).length;
+      const pct = total ? Math.round((collected / total) * 100) : 0;
+
+      document.getElementById("header-total-count").textContent = total;
+      document.getElementById("tab-collection-count").textContent = total;
+      document.getElementById("global-progress-text").textContent = `${collected}/${total}`;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+      document.getElementById("stat-saved").textContent = state.savedIds.length;
+      document.getElementById("stat-review").textContent = state.reviewIds.length;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      cancelAutoReveal();
+      ["study", "quiz", "collection"].forEach(t => {
+        document.getElementById(`tab-${t}`).setAttribute("aria-selected", t === tab ? "true" : "false");
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "study") renderStudyCard();
+      else if (tab === "quiz" && quizQuestions.length === 0) startQuizRound();
+      else if (tab === "collection") renderCollection();
+    }
+
+    function rebuildStudyDeck(keepWordId = null) {
+      let words = getAllWords();
+      if (studyLevel !== "ALL") words = words.filter(w => w.level === studyLevel);
+      if (studyCategory !== "ALL") words = words.filter(w => w.category === studyCategory);
+      if (studyQueue === "UNCOLLECTED") words = words.filter(w => !isCollected(w.id));
+      else if (studyQueue === "REVIEW") words = words.filter(w => isReview(w.id));
+      else if (studyQueue === "SAVED") words = words.filter(w => isSaved(w.id));
+      else if (studyQueue === "COLLECTED") words = words.filter(w => isCollected(w.id));
+
+      studyDeck = words;
+      if (keepWordId !== null) {
+        const idx = studyDeck.findIndex(w => w.id === keepWordId);
+        currentCardIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentCardIndex = 0;
+      }
+      renderStudyCard();
+    }
+
+    function cancelAutoReveal() {
+      if (autoRevealTimeout) {
+        clearTimeout(autoRevealTimeout);
+        autoRevealTimeout = null;
+      }
+      const bar = document.getElementById("auto-reveal-bar");
+      bar.style.transitionDuration = "0ms";
+      bar.style.width = "0%";
+    }
+
+    function scheduleAutoReveal() {
+      cancelAutoReveal();
+      const sec = state.autoRevealSec;
+      const hint = document.getElementById("auto-reveal-hint");
+      if (!sec || isRevealed || studyDeck.length === 0 || activeTab !== "study") {
+        hint.classList.add("hidden");
+        return;
+      }
+      hint.textContent = `Auto-revealing Turkish meaning in ${sec}s...`;
+      hint.classList.remove("hidden");
+
+      const bar = document.getElementById("auto-reveal-bar");
+      bar.style.transitionDuration = "0ms";
+      bar.style.width = "0%";
+      void bar.offsetWidth;
+      bar.style.transitionDuration = `${sec * 1000}ms`;
+      bar.style.width = "100%";
+
+      autoRevealTimeout = setTimeout(revealMeaning, sec * 1000);
+    }
+
+    function revealMeaning() {
+      if (isRevealed) return;
+      isRevealed = true;
+      cancelAutoReveal();
+      document.getElementById("reveal-placeholder").classList.add("hidden");
+      const content = document.getElementById("revealed-content");
+      content.classList.remove("hidden");
+      content.classList.remove("reveal-enter");
+      void content.offsetWidth;
+      content.classList.add("reveal-enter");
+    }
+
+    function renderStudyCard() {
+      const stage = document.getElementById("study-stage");
+      const empty = document.getElementById("study-empty");
+
+      if (studyDeck.length === 0) {
+        stage.classList.add("hidden");
+        empty.classList.remove("hidden");
+        cancelAutoReveal();
+        return;
+      }
+
+      stage.classList.remove("hidden");
+      empty.classList.add("hidden");
+
+      if (currentCardIndex >= studyDeck.length) currentCardIndex = 0;
+      if (currentCardIndex < 0) currentCardIndex = studyDeck.length - 1;
+
+      const word = studyDeck[currentCardIndex];
+      isRevealed = false;
+
+      const levelBadge = document.getElementById("card-level-badge");
+      levelBadge.textContent = word.level;
+      levelBadge.className = `badge ${word.level === "A2" ? "badge-a2" : "badge-b1"}`;
+      document.getElementById("card-category-label").textContent = word.category;
+      document.getElementById("card-counter").textContent = `${currentCardIndex + 1} / ${studyDeck.length}`;
+
+      const statusChip = document.getElementById("card-status-chip");
+      if (isCollected(word.id)) {
+        statusChip.textContent = "Collected";
+        statusChip.className = "badge badge-collected";
+      } else if (isReview(word.id)) {
+        statusChip.textContent = "Review";
+        statusChip.className = "badge badge-review";
+      } else {
+        statusChip.className = "hidden badge";
+      }
+
+      document.getElementById("card-word").textContent = word.word;
+      document.getElementById("card-pos").textContent = word.pos;
+      document.getElementById("card-ipa").textContent = word.ipa || "";
+      document.getElementById("card-ipa").classList.toggle("hidden", !word.ipa);
+
+      document.getElementById("card-turkish").textContent = word.tr;
+      const exWrap = document.getElementById("card-example").parentElement.parentElement;
+      if (word.example) {
+        exWrap.classList.remove("hidden");
+        document.getElementById("card-example").textContent = word.example;
+        document.getElementById("card-example-tr").textContent = word.exampleTr || "";
+      } else {
+        exWrap.classList.add("hidden");
+      }
+
+      const tipEl = document.getElementById("card-tip");
+      if (word.tip) {
+        tipEl.textContent = `Tip: ${word.tip}`;
+        tipEl.classList.remove("hidden");
+      } else {
+        tipEl.classList.add("hidden");
+      }
+
+      document.getElementById("reveal-placeholder").classList.remove("hidden");
+      document.getElementById("revealed-content").classList.add("hidden");
+
+      const saveBtn = document.getElementById("card-save-btn");
+      saveBtn.textContent = isSaved(word.id) ? "★ Saved" : "☆ Save";
+      saveBtn.className = isSaved(word.id) ? "chip-active" : "btn-secondary";
+
+      const collectBtn = document.getElementById("collect-btn");
+      if (isCollected(word.id)) {
+        collectBtn.textContent = "✓ Collected";
+        collectBtn.classList.add("is-active");
+      } else {
+        collectBtn.textContent = "✓ Collect Word";
+        collectBtn.classList.remove("is-active");
+      }
+
+      scheduleAutoReveal();
+    }
+
+    function toggleCollect(id, advance = false) {
+      const idx = state.collectedIds.indexOf(id);
+      if (idx >= 0) {
+        state.collectedIds.splice(idx, 1);
+        showToast("Removed from collected words");
+      } else {
+        state.collectedIds.push(id);
+        state.reviewIds = state.reviewIds.filter(r => r !== id);
+        showToast("Word collected!");
+      }
+      saveState();
+      updateGlobalStats();
+
+      if (activeTab === "study") {
+        if (advance && studyDeck.length > 0 && isCollected(id)) {
+          if (studyQueue === "UNCOLLECTED" || studyQueue === "REVIEW") {
+            rebuildStudyDeck();
+            return;
+          }
+          currentCardIndex = (currentCardIndex + 1) % studyDeck.length;
+        }
+        renderStudyCard();
+      } else if (activeTab === "collection") {
+        renderCollection();
+      }
+    }
+
+    function markReviewAgain(id) {
+      if (!state.reviewIds.includes(id)) state.reviewIds.push(id);
+      state.collectedIds = state.collectedIds.filter(c => c !== id);
+      saveState();
+      updateGlobalStats();
+      showToast("Added to Practice Again queue");
+
+      if (studyDeck.length > 1) {
+        const [item] = studyDeck.splice(currentCardIndex, 1);
+        const reinsertAt = Math.min(currentCardIndex + 3, studyDeck.length);
+        studyDeck.splice(reinsertAt, 0, item);
+        if (currentCardIndex >= studyDeck.length) currentCardIndex = 0;
+      }
+      renderStudyCard();
+    }
+
+    function toggleSave(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx >= 0) state.savedIds.splice(idx, 1);
+      else state.savedIds.push(id);
+      saveState();
+      updateGlobalStats();
+      if (activeTab === "study") {
+        if (studyQueue === "SAVED") rebuildStudyDeck();
+        else renderStudyCard();
+      } else if (activeTab === "collection") {
+        renderCollection();
+      }
+    }
+
+    function shuffleDeck() {
+      for (let i = studyDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [studyDeck[i], studyDeck[j]] = [studyDeck[j], studyDeck[i]];
+      }
+      currentCardIndex = 0;
+      renderStudyCard();
+      showToast("Deck shuffled");
+    }
+
+    // Quiz
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuizRound() {
+      const all = getAllWords();
+      let pool = quizLevel === "ALL" ? all : all.filter(w => w.level === quizLevel);
+      if (pool.length < 4) pool = all;
+
+      const selected = shuffleArray(pool).slice(0, Math.min(10, pool.length));
+      quizQuestions = selected.map(target => {
+        const distractors = shuffleArray(all.filter(w => w.id !== target.id && w.tr !== target.tr)).slice(0, 3);
+        return { word: target, options: shuffleArray([target, ...distractors]) };
+      });
+
+      quizIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizAnswered = false;
+      document.getElementById("quiz-score").textContent = "0";
+      document.getElementById("quiz-streak").textContent = "0";
+      document.getElementById("quiz-card").classList.remove("hidden");
+      document.getElementById("quiz-summary").classList.add("hidden");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizIndex];
+      const total = quizQuestions.length;
+      quizAnswered = false;
+
+      document.getElementById("quiz-progress-label").textContent = `Question ${quizIndex + 1} of ${total}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((quizIndex + 1) / total) * 100}%`;
+
+      const badge = document.getElementById("quiz-level-badge");
+      badge.textContent = q.word.level;
+      badge.className = `badge ${q.word.level === "A2" ? "badge-a2" : "badge-b1"}`;
+      document.getElementById("quiz-pos").textContent = q.word.pos;
+      document.getElementById("quiz-word").textContent = q.word.word;
+      document.getElementById("quiz-ipa").textContent = q.word.ipa || "";
+      document.getElementById("quiz-ipa").classList.toggle("hidden", !q.word.ipa);
+
+      const optionsWrap = document.getElementById("quiz-options");
+      optionsWrap.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.textContent = opt.tr;
+        btn.dataset.optId = String(opt.id);
+        btn.addEventListener("click", () => handleQuizAnswer(opt.id, btn));
+        optionsWrap.appendChild(btn);
+      });
+
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      document.getElementById("quiz-next-btn").textContent =
+        quizIndex + 1 === total ? "See Results" : "Next Question →";
+    }
+
+    function handleQuizAnswer(selectedId, clickedBtn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizIndex];
+      const isRight = selectedId === q.word.id;
+
+      document.querySelectorAll("#quiz-options .quiz-option").forEach(btn => {
+        btn.disabled = true;
+        const bid = Number(btn.dataset.optId);
+        if (bid === q.word.id) btn.classList.add("correct");
+        else if (btn === clickedBtn && !isRight) btn.classList.add("wrong");
+      });
+
+      const title = document.getElementById("quiz-feedback-title");
+      const ex = document.getElementById("quiz-feedback-example");
+
+      if (isRight) {
+        quizScore += 1;
+        quizStreak += 1;
+        title.textContent = `✓ Correct! ${q.word.word} = ${q.word.tr}`;
+        title.style.color = "var(--success)";
+        if (!isCollected(q.word.id)) {
+          state.collectedIds.push(q.word.id);
+          state.reviewIds = state.reviewIds.filter(r => r !== q.word.id);
+          saveState();
+          updateGlobalStats();
+        }
+      } else {
+        quizStreak = 0;
+        title.textContent = `✗ Answer: ${q.word.word} = ${q.word.tr}`;
+        title.style.color = "var(--error)";
+        if (!state.reviewIds.includes(q.word.id)) {
+          state.reviewIds.push(q.word.id);
+          saveState();
+          updateGlobalStats();
+        }
+      }
+
+      ex.textContent = q.word.example ? `${q.word.example} (${q.word.exampleTr || ""})` : "";
+      document.getElementById("quiz-score").textContent = String(quizScore);
+      document.getElementById("quiz-streak").textContent = String(quizStreak);
+      document.getElementById("quiz-feedback").classList.remove("hidden");
+    }
+
+    function nextQuizStep() {
+      if (quizIndex + 1 < quizQuestions.length) {
+        quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        document.getElementById("quiz-card").classList.add("hidden");
+        document.getElementById("quiz-summary").classList.remove("hidden");
+        const total = quizQuestions.length;
+        document.getElementById("quiz-final-score").textContent = `${quizScore} / ${total}`;
+        const pct = Math.round((quizScore / total) * 100);
+        let msg = "Keep going! Words you missed were saved to your Practice Again queue.";
+        if (pct === 100) msg = "Perfect round! Every word in this set has been collected.";
+        else if (pct >= 80) msg = "Great work! Correct words are automatically added to your collected bank.";
+        else if (pct >= 50) msg = "Solid progress. Try reviewing the missed words in Study Cards.";
+        document.getElementById("quiz-final-message").textContent = msg;
+      }
+    }
+
+    // Collection
+    function getFilteredCollection() {
+      const q = document.getElementById("collection-search").value.trim().toLowerCase();
+      const cat = document.getElementById("collection-category").value;
+      const status = document.getElementById("collection-status").value;
+
+      return getAllWords().filter(w => {
+        if (colLevel !== "ALL" && w.level !== colLevel) return false;
+        if (cat !== "ALL" && w.category !== cat) return false;
+        if (status === "COLLECTED" && !isCollected(w.id)) return false;
+        if (status === "UNCOLLECTED" && isCollected(w.id)) return false;
+        if (status === "REVIEW" && !isReview(w.id)) return false;
+        if (status === "SAVED" && !isSaved(w.id)) return false;
+        if (status === "CUSTOM" && w.id < 1000) return false;
+        if (q) {
+          const hay = `${w.word} ${w.tr} ${w.example || ""} ${w.exampleTr || ""} ${w.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCollection() {
+      const list = document.getElementById("collection-list");
+      const empty = document.getElementById("collection-empty");
+      const items = getFilteredCollection();
+
+      document.getElementById("collection-showing-count").textContent = `${items.length} ${items.length === 1 ? "word" : "words"}`;
+
+      if (items.length === 0) {
+        list.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      list.innerHTML = items.map(w => {
+        const collected = isCollected(w.id);
+        const saved = isSaved(w.id);
+        const trHidden = hideTurkishInList && !revealedRowIds.has(w.id);
+
+        return `
+          <div class="row-item" data-row-id="${w.id}">
+            <div class="min-w-0 flex-1">
+              <div class="row-top">
+                <span class="text-base font-semibold text-fg">${escapeHtml(w.word)}</span>
+                <span class="badge ${w.level === "A2" ? "badge-a2" : "badge-b1"}">${escapeHtml(w.level)}</span>
+                <span class="text-xs italic text-muted">${escapeHtml(w.pos)}</span>
+                <span class="text-xs text-muted">· ${escapeHtml(w.category)}</span>
+                ${w.id >= 1000 ? `<span class="badge soft-pill">Custom</span>` : ""}
+              </div>
+
+              <div class="row-meaning">
+                ${trHidden
+                  ? `<button type="button" data-action="reveal-row" data-id="${w.id}" class="chip-idle">Show Turkish</button>`
+                  : `<span class="text-sm font-semibold text-primary">${escapeHtml(w.tr)}</span>`
+                }
+                ${!trHidden && w.example ? `<span class="text-xs text-muted desktop-only">— ${escapeHtml(w.example)}</span>` : ""}
+              </div>
+              ${!trHidden && w.example ? `<p class="text-xs text-muted mobile-only" style="margin:4px 0 0;">${escapeHtml(w.example)}</p>` : ""}
+            </div>
+
+            <div class="row-actions">
+              <button type="button" data-action="speak" data-word="${escapeHtml(w.word)}" class="btn-secondary btn-icon" title="Listen">🔊</button>
+              <button type="button" data-action="save" data-id="${w.id}" class="${saved ? "chip-active" : "btn-secondary"} btn-icon" title="Save">${saved ? "★" : "☆"}</button>
+              <button type="button" data-action="study" data-id="${w.id}" class="btn-secondary">Study</button>
+              <button type="button" data-action="collect" data-id="${w.id}" class="${collected ? "btn-success is-active" : "btn-success"}">
+                ${collected ? "✓ Collected" : "Collect"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportCsv() {
+      const words = getAllWords();
+      const rows = [
+        ["English", "Level", "Part of Speech", "Category", "IPA", "Turkish", "Example", "Example TR", "Collected", "Saved"].join(",")
+      ];
+      words.forEach(w => {
+        const vals = [
+          w.word, w.level, w.pos, w.category, w.ipa || "", w.tr,
+          w.example || "", w.exampleTr || "",
+          isCollected(w.id) ? "Yes" : "No", isSaved(w.id) ? "Yes" : "No"
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`);
+        rows.push(vals.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wordbridge_a2_b1_turkish.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported all words to CSV");
+    }
+
+    function openAddModal() {
+      document.getElementById("add-modal").classList.remove("hidden");
+      document.getElementById("new-word").focus();
+    }
+
+    function closeAddModal() {
+      document.getElementById("add-modal").classList.add("hidden");
+      document.getElementById("add-word-form").reset();
+    }
+
+    function handleAddWord(e) {
+      e.preventDefault();
+      const word = document.getElementById("new-word").value.trim();
+      const tr = document.getElementById("new-tr").value.trim();
+      if (!word || !tr) return;
+
+      const newEntry = {
+        id: state.nextCustomId++,
+        word,
+        tr,
+        level: document.getElementById("new-level").value,
+        pos: document.getElementById("new-pos").value,
+        category: document.getElementById("new-category").value,
+        ipa: "",
+        example: document.getElementById("new-example").value.trim(),
+        exampleTr: document.getElementById("new-example-tr").value.trim(),
+        tip: "Added to your personal collection"
+      };
+
+      state.customWords.push(newEntry);
+      saveState();
+      updateGlobalStats();
+      closeAddModal();
+      showToast(`Added "${word}" to collection!`);
+
+      if (activeTab === "study") rebuildStudyDeck(newEntry.id);
+      else if (activeTab === "collection") renderCollection();
+    }
+
+    function initEvents() {
+      document.getElementById("share-btn").addEventListener("click", shareApp);
+      document.getElementById("theme-toggle-btn").addEventListener("click", toggleTheme);
+
+      document.getElementById("tab-study").addEventListener("click", () => switchTab("study"));
+      document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+      document.getElementById("tab-collection").addEventListener("click", () => switchTab("collection"));
+
+      document.querySelectorAll(".study-level-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          studyLevel = btn.dataset.studyLevel;
+          document.querySelectorAll(".study-level-btn").forEach(b => {
+            b.className = `study-level-btn ${b === btn ? "chip-active" : "chip-idle"}`;
+          });
+          rebuildStudyDeck();
+        });
+      });
+
+      document.getElementById("study-category").addEventListener("change", e => {
+        studyCategory = e.target.value;
+        rebuildStudyDeck();
+      });
+
+      document.getElementById("study-queue").addEventListener("change", e => {
+        studyQueue = e.target.value;
+        rebuildStudyDeck();
+      });
+
+      const autoRevealSel = document.getElementById("auto-reveal-select");
+      autoRevealSel.value = String(state.autoRevealSec || 0);
+      autoRevealSel.addEventListener("change", e => {
+        state.autoRevealSec = Number(e.target.value);
+        saveState();
+        if (state.autoRevealSec > 0 && !isRevealed) scheduleAutoReveal();
+        else {
+          cancelAutoReveal();
+          document.getElementById("auto-reveal-hint").classList.add("hidden");
+        }
+      });
+
+      document.getElementById("shuffle-btn").addEventListener("click", shuffleDeck);
+      document.getElementById("reveal-btn").addEventListener("click", revealMeaning);
+
+      document.getElementById("card-speak-btn").addEventListener("click", () => {
+        if (studyDeck[currentCardIndex]) speakText(studyDeck[currentCardIndex].word);
+      });
+      document.getElementById("card-speak-example-btn").addEventListener("click", () => {
+        if (studyDeck[currentCardIndex]?.example) speakText(studyDeck[currentCardIndex].example);
+      });
+
+      document.getElementById("prev-card-btn").addEventListener("click", () => {
+        if (studyDeck.length === 0) return;
+        currentCardIndex = (currentCardIndex - 1 + studyDeck.length) % studyDeck.length;
+        renderStudyCard();
+      });
+      document.getElementById("next-card-btn").addEventListener("click", () => {
+        if (studyDeck.length === 0) return;
+        currentCardIndex = (currentCardIndex + 1) % studyDeck.length;
+        renderStudyCard();
+      });
+
+      document.getElementById("collect-btn").addEventListener("click", () => {
+        if (studyDeck[currentCardIndex]) toggleCollect(studyDeck[currentCardIndex].id, true);
+      });
+      document.getElementById("review-again-btn").addEventListener("click", () => {
+        if (studyDeck[currentCardIndex]) markReviewAgain(studyDeck[currentCardIndex].id);
+      });
+      document.getElementById("card-save-btn").addEventListener("click", () => {
+        if (studyDeck[currentCardIndex]) toggleSave(studyDeck[currentCardIndex].id);
+      });
+
+      document.getElementById("study-reset-filters-btn").addEventListener("click", () => {
+        studyLevel = "ALL";
+        studyCategory = "ALL";
+        studyQueue = "ALL";
+        document.getElementById("study-category").value = "ALL";
+        document.getElementById("study-queue").value = "ALL";
+        document.querySelectorAll(".study-level-btn").forEach(b => {
+          b.className = `study-level-btn ${b.dataset.studyLevel === "ALL" ? "chip-active" : "chip-idle"}`;
+        });
+        rebuildStudyDeck();
+      });
+
+      document.querySelectorAll(".quiz-level-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          quizLevel = btn.dataset.quizLevel;
+          document.querySelectorAll(".quiz-level-btn").forEach(b => {
+            b.className = `quiz-level-btn ${b === btn ? "chip-active" : "chip-idle"}`;
+          });
+          startQuizRound();
+        });
+      });
+
+      document.getElementById("quiz-speak-btn").addEventListener("click", () => {
+        if (quizQuestions[quizIndex]) speakText(quizQuestions[quizIndex].word.word);
+      });
+      document.getElementById("quiz-restart-btn").addEventListener("click", startQuizRound);
+      document.getElementById("quiz-play-again-btn").addEventListener("click", startQuizRound);
+      document.getElementById("quiz-next-btn").addEventListener("click", nextQuizStep);
+      document.getElementById("quiz-to-collection-btn").addEventListener("click", () => switchTab("collection"));
+
+      document.getElementById("collection-search").addEventListener("input", renderCollection);
+      document.getElementById("collection-category").addEventListener("change", renderCollection);
+      document.getElementById("collection-status").addEventListener("change", renderCollection);
+
+      document.querySelectorAll(".col-level-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          colLevel = btn.dataset.colLevel;
+          document.querySelectorAll(".col-level-btn").forEach(b => {
+            b.className = `col-level-btn ${b === btn ? "chip-active" : "chip-idle"}`;
+          });
+          renderCollection();
+        });
+      });
+
+      document.getElementById("toggle-hide-tr-btn").addEventListener("click", e => {
+        hideTurkishInList = !hideTurkishInList;
+        revealedRowIds.clear();
+        e.target.textContent = hideTurkishInList ? "Show All Turkish" : "Hide Turkish";
+        e.target.className = hideTurkishInList ? "chip-active" : "btn-secondary";
+        renderCollection();
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", exportCsv);
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        if (!confirm("Reset all collected, review, and saved progress? Custom words will stay.")) return;
+        state.collectedIds = [];
+        state.reviewIds = [];
+        state.savedIds = [];
+        saveState();
+        updateGlobalStats();
+        renderCollection();
+        showToast("Progress reset");
+      });
+
+      document.getElementById("collection-list").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = Number(btn.dataset.id);
+
+        if (action === "speak") speakText(btn.dataset.word);
+        else if (action === "collect") toggleCollect(id, false);
+        else if (action === "save") toggleSave(id);
+        else if (action === "reveal-row") {
+          revealedRowIds.add(id);
+          renderCollection();
+        } else if (action === "study") {
+          studyLevel = "ALL";
+          studyCategory = "ALL";
+          studyQueue = "ALL";
+          document.getElementById("study-category").value = "ALL";
+          document.getElementById("study-queue").value = "ALL";
+          document.querySelectorAll(".study-level-btn").forEach(b => {
+            b.className = `study-level-btn ${b.dataset.studyLevel === "ALL" ? "chip-active" : "chip-idle"}`;
+          });
+          rebuildStudyDeck(id);
+          switchTab("study");
+        }
+      });
+
+      document.getElementById("open-add-modal").addEventListener("click", openAddModal);
+      document.getElementById("close-add-modal").addEventListener("click", closeAddModal);
+      document.getElementById("cancel-add-modal").addEventListener("click", closeAddModal);
+      document.getElementById("add-modal").addEventListener("click", e => {
+        if (e.target.id === "add-modal") closeAddModal();
+      });
+      document.getElementById("add-word-form").addEventListener("submit", handleAddWord);
+
+      window.addEventListener("keydown", e => {
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (!document.getElementById("add-modal").classList.contains("hidden")) {
+          if (e.key === "Escape") closeAddModal();
+          return;
+        }
+        if (activeTab !== "study" || studyDeck.length === 0) return;
+
+        if (e.key === " ") {
+          e.preventDefault();
+          if (!isRevealed) revealMeaning();
+          else {
+            currentCardIndex = (currentCardIndex + 1) % studyDeck.length;
+            renderStudyCard();
+          }
+        } else if (e.key === "ArrowRight") {
+          currentCardIndex = (currentCardIndex + 1) % studyDeck.length;
+          renderStudyCard();
+        } else if (e.key === "ArrowLeft") {
+          currentCardIndex = (currentCardIndex - 1 + studyDeck.length) % studyDeck.length;
+          renderStudyCard();
+        } else if (e.key.toLowerCase() === "c") {
+          toggleCollect(studyDeck[currentCardIndex].id, true);
+        } else if (e.key.toLowerCase() === "r") {
+          markReviewAgain(studyDeck[currentCardIndex].id);
+        } else if (e.key.toLowerCase() === "l") {
+          speakText(studyDeck[currentCardIndex].word);
+        }
+      });
+    }
+
+    applyTheme();
+    populateCategorySelects();
+    initEvents();
+    updateGlobalStats();
+    rebuildStudyDeck();
+  </script>
+</body>
+</html>
