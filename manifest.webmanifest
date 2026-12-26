@@ -1,0 +1,34 @@
+{
+  "id": "/wordbridge-a2-b1/",
+  "name": "WordBridge — A2–B1 İngilizce–Türkçe",
+  "short_name": "WordBridge",
+  "description": "Önce İngilizce kelimeyi gör, sonra Türkçe anlamını aç. 80 A2–B1 kelime, sesli telaffuz, quiz ve çevrimdışı kelime koleksiyonu.",
+  "lang": "tr",
+  "start_url": "/wordbridge-a2-b1/",
+  "scope": "/wordbridge-a2-b1/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2563eb",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

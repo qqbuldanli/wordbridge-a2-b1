@@ -26,6 +26,14 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E" />
 
+  <!-- PWA / Phone Install Metadata -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WordBridge" />
+
   <style>
     /* Theme tokens — Light default, automatic Dark support, plus manual override */
     :root {
@@ -114,14 +122,56 @@
     .container {
       max-width: 896px;
       margin: 0 auto;
-      padding: 16px 12px 36px;
+      padding: max(16px, env(safe-area-inset-top)) 12px max(36px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
     @media (min-width: 640px) {
-      .container { padding: 24px 24px 48px; }
+      .container { padding: max(24px, env(safe-area-inset-top)) 24px max(48px, env(safe-area-inset-bottom)); }
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .install-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .install-section-label {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     /* Utilities */
@@ -988,6 +1038,10 @@
           <span id="global-progress-text" class="text-xs font-semibold tabular text-fg">0/80</span>
         </div>
 
+        <button id="install-app-btn" type="button" class="btn-secondary btn-icon" title="Telefona uygulama olarak yükle">
+          📲 Uygulamayı İndir
+        </button>
+
         <button id="share-btn" type="button" class="btn-secondary btn-icon" title="Share link">
           Paylaş
         </button>
@@ -1307,6 +1361,52 @@
           <button type="submit" class="btn-primary">Save to Collection</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Phone Install Guide Modal -->
+  <div id="install-modal" class="hidden modal-backdrop">
+    <div class="surface-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="modal-header">
+        <h3 id="install-modal-title">Telefona Uygulama Olarak Ekle</h3>
+        <button id="close-install-modal" type="button" class="reset-link" aria-label="Kapat">✕</button>
+      </div>
+
+      <p class="text-xs text-muted" style="margin:0;">
+        WordBridge, tarayıcıdan doğrudan telefonunun ana ekranına yüklenir ve ilk açılıştan sonra <strong>internetsiz (çevrimdışı)</strong> çalışır.
+      </p>
+
+      <div id="install-guide-ios" class="install-steps">
+        <p class="install-section-label">iPhone / iPad (Safari)</p>
+        <div class="install-step">
+          <span class="install-step-num">1</span>
+          <span>Sayfayı <strong>Safari</strong>'de aç ve alt çubuktaki <strong>Paylaş</strong> simgesine (kare içinden yukarı ok) dokun.</span>
+        </div>
+        <div class="install-step">
+          <span class="install-step-num">2</span>
+          <span>Listede aşağı kaydırıp <strong>Ana Ekrana Ekle</strong> seçeneğine, ardından <strong>Ekle</strong>'ye dokun.</span>
+        </div>
+      </div>
+
+      <div id="install-guide-android" class="install-steps">
+        <p class="install-section-label">Android (Chrome)</p>
+        <div class="install-step">
+          <span class="install-step-num">1</span>
+          <span>Sayfayı <strong>Chrome</strong>'da aç ve sağ üstteki <strong>⋮</strong> menüsüne dokun.</span>
+        </div>
+        <div class="install-step">
+          <span class="install-step-num">2</span>
+          <span><strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong> seçeneğini onayla.</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-muted" style="margin:0;">
+        WhatsApp içinden açtıysan önce sağ üst menüden <strong>Tarayıcıda aç</strong>'ı seç.
+      </p>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button id="ok-install-modal" type="button" class="btn-primary">Tamam</button>
+      </div>
     </div>
   </div>
 
@@ -2282,9 +2382,97 @@
       });
     }
 
+    // ==================== PWA INSTALL & OFFLINE SUPPORT ====================
+    let deferredInstallPrompt = null;
+
+    function isRunningStandalone() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function openInstallModal() {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const iosGuide = document.getElementById("install-guide-ios");
+      const androidGuide = document.getElementById("install-guide-android");
+
+      // Show only the matching platform guide on phones, both on desktop
+      if (isIOS && !isAndroid) {
+        iosGuide.classList.remove("hidden");
+        androidGuide.classList.add("hidden");
+      } else if (isAndroid && !isIOS) {
+        iosGuide.classList.add("hidden");
+        androidGuide.classList.remove("hidden");
+      } else {
+        iosGuide.classList.remove("hidden");
+        androidGuide.classList.remove("hidden");
+      }
+      document.getElementById("install-modal").classList.remove("hidden");
+    }
+
+    function closeInstallModal() {
+      document.getElementById("install-modal").classList.add("hidden");
+    }
+
+    function initPwa() {
+      const installBtn = document.getElementById("install-app-btn");
+      if (isRunningStandalone()) {
+        installBtn.classList.add("hidden");
+      }
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!isRunningStandalone()) installBtn.classList.remove("hidden");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        installBtn.classList.add("hidden");
+        closeInstallModal();
+        showToast("WordBridge ana ekranına eklendi!");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              deferredInstallPrompt = null;
+              installBtn.classList.add("hidden");
+              return;
+            }
+          } catch {
+            // Fall back to guide modal if prompt throws
+          }
+          return;
+        }
+        openInstallModal();
+      });
+
+      document.getElementById("close-install-modal").addEventListener("click", closeInstallModal);
+      document.getElementById("ok-install-modal").addEventListener("click", closeInstallModal);
+      document.getElementById("install-modal").addEventListener("click", e => {
+        if (e.target.id === "install-modal") closeInstallModal();
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {
+            // Ignore SW errors in restricted preview frames
+          });
+        });
+      }
+    }
+
     applyTheme();
     populateCategorySelects();
     initEvents();
+    initPwa();
     updateGlobalStats();
     rebuildStudyDeck();
   </script>
